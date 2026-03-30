@@ -281,7 +281,7 @@ jobs:
     name: Deploy to Minikube
     runs-on: [self-hosted, Linux, X64]
     needs: docker-push
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ENABLE_MINIKUBE_DEPLOY == 'true' }}
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ENABLE_MINIKUBE_DEPLOY != 'false' }}
     env:
       DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
       JWT_SECRET: ${{ secrets.JWT_SECRET }}
