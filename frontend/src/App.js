@@ -4,15 +4,15 @@ import "./App.css";
 import { BrowserRouter, Route, Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 
-import HomeScreen from "./screens/HomeScreen";
-import ProductScreen from "./screens/ProductScreen";
-import CartScreen from "./screens/CartScreen";
-import SigninScreen from "./screens/SigninScreen";
-import RegisterScreen from "./screens/RegisterScreen";
-import ProductsScreen from "./screens/ProductsScreen";
-import ShipppingScreen from "./screens/ShippingScreen";
-import PaymentScreen from "./screens/PaymentScreen";
-import PlaceOrderScreen from "./screens/PlaceOrderScreen";
+import HomeScreen from "./Screens/HomeScreen";
+import ProductScreen from "./Screens/ProductScreen";
+import CartScreen from "./Screens/CartScreen";
+import SigninScreen from "./Screens/SigninScreen";
+import RegisterScreen from "./Screens/RegisterScreen";
+import ProductsScreen from "./Screens/ProductsScreen";
+import ShipppingScreen from "./Screens/ShippingScreen";
+import PaymentScreen from "./Screens/PaymentScreen";
+import PlaceOrderScreen from "./Screens/PlaceOrderScreen";
 
 import logo from "./Images/logo.png";
 
@@ -33,13 +33,13 @@ function App() {
                         <button onClick={openmenu}>&#9776;</button>
                         <Link to="/">
                             Origami
-                            <img src={logo} className="logo" />
+                            <img src={logo} className="logo" alt="Origami logo" />
                         </Link>
                     </div>
                     <div className="header-links">
                         <span>
                             <Link to="/cart">
-                                <span class="material-icons">
+                                <span className="material-icons">
                                     shopping_cart
                                 </span>
                             </Link>
@@ -49,7 +49,7 @@ function App() {
                                 <Link to="/profile">{userInfo.name}</Link>
                             ) : (
                                 <Link to="/signin">
-                                    <span class="material-icons">login</span>
+                                    <span className="material-icons">login</span>
                                 </Link>
                             )}
                         </span>
@@ -61,7 +61,7 @@ function App() {
                         className="sidebar-close-button"
                         onClick={closemenu}
                     >
-                        <span class="material-icons">arrow_back_ios</span>
+                        <span className="material-icons">arrow_back_ios</span>
                     </button>
                     <ul>
                         <li>

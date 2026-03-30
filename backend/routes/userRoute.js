@@ -1,5 +1,5 @@
 import express from "express";
-import User from "../models/userModel";
+import User from "../models/usermodel";
 import { getToken } from "../util";
 
 const router = express.Router();

@@ -38,6 +38,15 @@ To run this project, install it locally using npm:
   $ npm start
 ```
 
+## Docker
+To run this project using Docker:
+
+- Ensure Docker and Docker Compose are installed.
+```
+  $ docker-compose up --build
+```
+This will start MongoDB, backend, and frontend services. Access the app at http://localhost:3000.
+
 ## Technologies
 Project is created with:
 * HTML5 and CSS3: Semantic Elements, CSS Grid, Flexbox

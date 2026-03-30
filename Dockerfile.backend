@@ -1,0 +1,15 @@
+# Keep the runtime aligned with the legacy backend dependencies.
+FROM node:12-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm ci
+
+COPY .babelrc ./
+COPY backend ./backend
+
+EXPOSE 5000
+
+CMD ["npm", "start"]

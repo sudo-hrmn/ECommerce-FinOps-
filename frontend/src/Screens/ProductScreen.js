@@ -10,7 +10,7 @@ function ProductScreen(props) {
     const dispatch = useDispatch();
 
     useEffect(() => {
-        window.scrollTo(0, 0)
+        window.scrollTo(0, 0);
         dispatch(detailsProduct(props.match.params.id));
         return () => {
             //
@@ -25,7 +25,7 @@ function ProductScreen(props) {
         <div>
             <div className="back-to-result">
                 <Link to="/">
-                    <span class="material-icons">arrow_back</span>
+                    <span className="material-icons">arrow_back</span>
                 </Link>
             </div>
             {loading ? (
@@ -66,11 +66,10 @@ function ProductScreen(props) {
                                     {[
                                         ...Array(product.countInStock).keys()
                                     ].map(x => (
-                                        <option key={product._id} value={x + 1}>
+                                        <option key={x + 1} value={x + 1}>
                                             {x + 1}
                                         </option>
                                     ))}
-                                    }
                                 </select>
                             </li>
                             <li>
@@ -87,7 +86,6 @@ function ProductScreen(props) {
                                         Add to Cart
                                     </button>
                                 )}
-                                {console.log(product.category)}
                             </li>
                         </ul>
                     </div>
