@@ -297,7 +297,36 @@ jobs:
       - name: Verify Minikube cluster
         if: ${{ env.DOCKERHUB_USERNAME != '' }}
         run: |
+          command -v kubectl >/dev/null 2>&1 || {
+            echo "kubectl is not installed on the self-hosted runner."
+            exit 1
+          }
+
+          command -v minikube >/dev/null 2>&1 || {
+            echo "minikube is not installed on the self-hosted runner."
+            exit 1
+          }
+
+          command -v docker >/dev/null 2>&1 || {
+            echo "docker is required for the minikube docker driver."
+            exit 1
+          }
+
+          echo "Available kubectl contexts before bootstrap:"
+          kubectl config get-contexts || true
+
+          if ! minikube status -p minikube >/dev/null 2>&1; then
+            echo "Minikube is not running. Starting profile 'minikube'..."
+            minikube start --driver=docker --profile=minikube
+          else
+            echo "Minikube profile 'minikube' is already running."
+          fi
+
+          minikube update-context -p minikube
           kubectl config use-context minikube
+
+          echo "Available kubectl contexts after bootstrap:"
+          kubectl config get-contexts
           kubectl cluster-info
           kubectl get nodes -o wide
 
