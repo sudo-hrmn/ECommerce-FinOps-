@@ -336,6 +336,8 @@ jobs:
           BACKEND_IMAGE: ${{ vars.DOCKERHUB_USERNAME }}/ecommerce-backend:${{ github.sha }}
           FRONTEND_IMAGE: ${{ vars.DOCKERHUB_USERNAME }}/ecommerce-frontend:${{ github.sha }}
         run: |
+          set -euo pipefail
+
           RENDERED_MANIFEST="$(mktemp)"
           sed \
             -e "s|__BACKEND_IMAGE__|${BACKEND_IMAGE}|g" \
@@ -343,9 +345,30 @@ jobs:
             -e "s|__JWT_SECRET__|${JWT_SECRET:-somethingsecret}|g" \
             k8s/ecommerce.minikube.yaml > "${RENDERED_MANIFEST}"
 
+          echo "Pre-pulling MongoDB image into Minikube..."
+          minikube image pull mongo:7
+
           kubectl apply -f "${RENDERED_MANIFEST}"
 
-          kubectl -n ecommerce rollout status deployment/mongo --timeout=180s
-          kubectl -n ecommerce rollout status deployment/backend --timeout=180s
-          kubectl -n ecommerce rollout status deployment/frontend --timeout=180s
+          wait_for_rollout() {
+            local deployment="$1"
+
+            echo "Waiting for deployment/${deployment} to become ready..."
+            if ! kubectl -n ecommerce rollout status "deployment/${deployment}" --timeout=300s; then
+              echo "Deployment ${deployment} failed to become ready."
+              echo "--- Pods ---"
+              kubectl -n ecommerce get pods -o wide || true
+              echo "--- Deployment describe (${deployment}) ---"
+              kubectl -n ecommerce describe "deployment/${deployment}" || true
+              echo "--- Pod describe (${deployment}) ---"
+              kubectl -n ecommerce describe pods -l "app=${deployment}" || true
+              echo "--- Recent events ---"
+              kubectl -n ecommerce get events --sort-by=.metadata.creationTimestamp || true
+              return 1
+            fi
+          }
+
+          wait_for_rollout mongo
+          wait_for_rollout backend
+          wait_for_rollout frontend
           echo "Application URL: http://$(minikube ip):30090"
