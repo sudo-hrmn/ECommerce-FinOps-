@@ -5,20 +5,18 @@ import { detailsProduct } from "../actions/productActions";
 
 function ProductScreen(props) {
     const [qty, setQty] = useState(1);
+    const productId = props.match.params.id;
     const productDetails = useSelector(state => state.productDetails);
     const { product, loading, error } = productDetails;
     const dispatch = useDispatch();
 
     useEffect(() => {
         window.scrollTo(0, 0);
-        dispatch(detailsProduct(props.match.params.id));
-        return () => {
-            //
-        };
-    }, []);
+        dispatch(detailsProduct(productId));
+    }, [dispatch, productId]);
 
     const handleAddToCart = () => {
-        props.history.push("/cart/" + props.match.params.id + "?qty=" + qty);
+        props.history.push("/cart/" + productId + "?qty=" + qty);
     };
 
     return (

@@ -17,7 +17,7 @@ function ProductsScreen(props) {
     const [countInStock, setCountInStock] = useState("");
     const [description, setDescription] = useState("");
     const productList = useSelector(state => state.productList);
-    const { loading, products, error } = productList;
+    const { products } = productList;
 
     const productSave = useSelector(state => state.productSave);
     const {
@@ -27,11 +27,7 @@ function ProductsScreen(props) {
     } = productSave;
 
     const productDelete = useSelector(state => state.productDelete);
-    const {
-        loading: loadingDelete,
-        success: successDelete,
-        error: errorDelete
-    } = productDelete;
+    const { success: successDelete } = productDelete;
 
     const dispatch = useDispatch();
 
@@ -40,10 +36,7 @@ function ProductsScreen(props) {
             setModalVisible(false);
         }
         dispatch(listProducts());
-        return () => {
-            //
-        };
-    }, [successSave, successDelete]);
+    }, [dispatch, successDelete, successSave]);
 
     const openModal = product => {
         setModalVisible(true);

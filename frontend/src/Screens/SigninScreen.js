@@ -18,9 +18,7 @@ function SigninScreen(props) {
         if (userInfo) {
             props.history.push(redirect);
         }
-        return () => {
-        };
-    }, [userInfo]);
+    }, [props.history, redirect, userInfo]);
 
     const submitHandler = e => {
         e.preventDefault();
